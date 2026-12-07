@@ -12,11 +12,17 @@ The application is a multi-format number and encoding converter with 13 operatio
 
 ```
 foot-coding/
+├── .changes/
+│   └── unreleased/               # chlog fragments (YAML), one per change
 ├── .github/
-│   └── copilot-instructions.md   # This file
+│   ├── copilot-instructions.md   # This file
+│   ├── skills/
+│   │   └── code-review/SKILL.md  # Repo-tailored code-review skill
+│   └── workflows/                # checks.yaml, claude-review.yaml, claude-mention.yaml
 ├── ConIcon/
 │   ├── ConIcon.rc                # Resource script defining application icons
 │   ├── Icon.ico                  # Main application icon
+│   ├── Icon.png                  # PNG copy of the icon (not referenced by ConIcon.rc)
 │   ├── 32x32.ico                 # Small icon for taskbar / title bar
 │   └── 64x64.ico                 # Large icon
 ├── External Uses/
@@ -25,10 +31,14 @@ foot-coding/
 ├── XPManifest/
 │   ├── XPManifest.Manifest       # Windows XP common controls manifest (XML)
 │   └── XPManifest.rc             # Resource script that embeds the manifest
+├── AGENTS.md                     # Shared agent instructions
+├── CHANGELOG.md                  # Generated from chlog fragments; never edit by hand
+├── CLAUDE.md                     # Imports AGENTS.md
 ├── Clear.bat                     # Cleans Delphi build artifacts
 ├── CONTRIBUTING.md               # Historical build information
 ├── FC.dpr                        # Main program — Win32 API window creation, message loop, conversion dispatch
-└── LICENSE
+├── LICENSE
+└── README.md
 ```
 
 ### Key Source Files
@@ -36,7 +46,7 @@ foot-coding/
 - **`FC.dpr`** — The entire application in a single Delphi project file. Registers a window class (`FrmFCPrincipal`), creates all controls manually via `CreateWindowExA`/`CreateMyComponent`, runs the Win32 message loop, and dispatches conversion operations in `WindowProc`.
 - **`External Uses/MyUtils.pas`** — Standalone unit containing all conversion algorithms (`StrToHex`, `HexToStr`, `IntToHex`, `HexToInt`, `IntToBin`, `BinToInt`, `IntToOct`, `OctToInt`, `StrToB64`, `B64ToStr`, `IntToRom`, `AnyDay`, `CenturyCalc`) plus `IntToStr`/`StrToInt` implemented in pure x86 assembly.
 - **`ConIcon/ConIcon.rc`** — Resource script that embeds `Icon.ico`, `32x32.ico`, and `64x64.ico` as named icon resources (`CONICON`, `ICO32`, `ICO64`).
-- **`XPManifest/XPManifest.rc`** — Resource script that embeds the XP common controls manifest as resource `24`.
+- **`XPManifest/XPManifest.rc`** — Resource script that embeds the XP common controls manifest as resource ID `1` of type `24` (`RT_MANIFEST`).
 - **`Clear.bat`** — Removes Delphi intermediate build artifacts (`*.~??`, `*.dcu`, `*.opt`, `*.dsm`, `*.dsk`, `*.cfg`, `*.ddp`, `*.dof`, `*.bdsproj`, `*.identcache`).
 
 ## Technology Stack
@@ -134,7 +144,7 @@ Since this project is discontinued, the only expected changes are archival corre
 | Build the project                 | Open `FC.dpr` in Delphi 7, press **F9**                            |
 | Compile without running           | Press **Ctrl+F9** in Delphi 7                                      |
 | Clean build artifacts             | Run `Clear.bat` in the project root and in `External Uses/`        |
-| Add a new conversion operation    | Add a string to `ListboxContent` in `FC.dpr`, add a `case` branch in `WindowProc`, implement the algorithm in `MyUtils.pas` |
+| Add a new conversion operation    | Raise the `ListboxContent` bound (`array [1..13]`) in `FC.dpr` and add its `NN - ` string, add the matching `case` branch in `WindowProc`, implement the algorithm in `MyUtils.pas` |
 | Change window transparency        | Modify the `Transparence` argument to `CreateMyForm` in `FC.dpr`   |
 
 ## Notes for AI Assistants

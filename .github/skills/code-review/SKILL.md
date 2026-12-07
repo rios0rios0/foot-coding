@@ -66,18 +66,18 @@ them before the generic ones.
 - **Conversion correctness is the whole product.** `StrToHex`, `HexToStr`, `IntToHex`, `HexToInt`, `IntToBin`, `BinToInt`, `IntToOct`, `OctToInt`, `StrToB64`, `B64ToStr`, `IntToRom`, `AnyDay`, and `CenturyCalc` each need their boundaries checked by hand: empty input, an odd-length hex string, invalid Base64 padding, zero and negative values, and the Roman-numeral range limit. A silent wrong answer is worse than a crash here.
 - **`IntToStr`/`StrToInt` are pure x86 assembly.** A change there affects every conversion in the program and cannot be checked by reading the surrounding Pascal — expect the pull request to show worked examples.
 - **Input is user text and buffers are fixed.** An unvalidated length reaching a conversion routine is an overrun in a program with no runtime protections.
-- **The UI is created by hand.** `FC.dpr` registers `FrmFCPrincipal`, builds every control with `CreateWindowExA`/`CreateMyComponent`, runs the message loop, and dispatches conversions in `WindowProc`. A new mode means a control, a dispatch entry, and a `MyUtils` function — do not introduce the VCL to add one.
-- **Resources are compiled separately**: `ConIcon/ConIcon.rc` embeds the icons (`CONICON`, `ICO32`, `ICO64`) and `XPManifest/` supplies the Common Controls 6.0 manifest, both via `brcc32`.
+- **The UI is created by hand.** `FC.dpr` registers `FrmFCPrincipal`, builds every control with `CreateWindowExA`/`CreateMyComponent`, runs the message loop, and dispatches conversions in `WindowProc`. A new mode means a `ListboxContent` entry (and raising its `array [1..13]` bound), a `case` branch in `WindowProc`, and a `MyUtils` function — do not introduce the VCL to add one.
+- **Resources**: `ConIcon/ConIcon.rc` embeds the icons (`CONICON`, `ICO32`, `ICO64`); `FC.dpr` names that script in its `{$R}` directive, so the IDE compiles it. `XPManifest/XPManifest.rc` supplies the Common Controls 6.0 manifest and is only linked, so `XPManifest.res` must be built with `brcc32` first. `.res` files are build output; a change belongs in the `.rc` or `.ico`.
 - **Treat this as an archive.** No modernisation, no reformatting, no new dependencies.
-- **`Clear.bat` defines build output**; none of it belongs in a commit.
+- **Build output never belongs in a commit**: the IDE temporary files that `Clear.bat` (root and `External Uses/`) removes, plus `.res`, `.dcu` and `.exe`, none of which `.gitignore` covers.
 
 ### Commands a reviewer should be able to quote
 
 ```bash
-brcc32 "ConIcon\ConIcon.rc"
-brcc32 "XPManifest\XPManifest.rc"
+cd XPManifest && brcc32 XPManifest.rc && cd ..
 # then open FC.dpr in Borland Delphi 7 and compile (Ctrl+F9)
 Clear.bat
+cd "External Uses" && Clear.bat && cd ..
 ```
 
 ### YAML
