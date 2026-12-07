@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed `.github/copilot-instructions.md` to list the current repository tree, describe the manifest as resource ID `1` of type `24`, and note raising the `ListboxContent` bound when adding a conversion, and corrected the `code-review` skill to build only `XPManifest.res` with `brcc32`, describe a new mode as a `ListboxContent` entry and `case` branch, and treat `.res`, `.dcu` and `.exe` as build output'
+time: '2026-12-07T08:01:30.224391819Z'
