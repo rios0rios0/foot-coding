@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-09
+
+### Changed
+
+- refreshed `.github/copilot-instructions.md` to list the current repository tree, describe the manifest as resource ID `1` of type `24`, and note raising the `ListboxContent` bound when adding a conversion, and corrected the `code-review` skill to build only `XPManifest.res` with `brcc32`, describe a new mode as a `ListboxContent` entry and `case` branch, and treat `.res`, `.dcu` and `.exe` as build output
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [1.4.2] - 2026-11-04
 
 ### Changed
