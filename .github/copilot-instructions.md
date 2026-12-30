@@ -6,7 +6,7 @@ Foot Coding is a **discontinued** Windows desktop application built in **Object 
 
 The application is a multi-format number and encoding converter with 13 operations (ASCII↔Hex, ASCII↔Base64, Decimal↔Hex/Binary/Octal, Decimal→Roman numerals, Year→Century, Date→Day of week). It is notable for building its entire GUI directly through **Win32 API** calls without the VCL framework and for implementing `IntToStr`/`StrToInt` in **inline x86 assembly**.
 
-**Language:** Object Pascal (Borland Delphi 7) | **Status:** Discontinued | **Version:** 1.0
+**Language:** Object Pascal (Borland Delphi 7) | **Status:** Discontinued | **App version (window title):** 1.0
 
 ## Repository Structure
 
@@ -54,7 +54,7 @@ foot-coding/
 | Component          | Details                                                                                   |
 |--------------------|-------------------------------------------------------------------------------------------|
 | **Language**       | Object Pascal (Borland Delphi 7) with inline x86 assembly                                |
-| **IDE**            | Borland Delphi 7 (or compatible: Embarcadero RAD Studio)                                 |
+| **IDE**            | Borland Delphi 7 — not Unicode Delphi (2009+/RAD Studio), where `PChar` is wide and the `*A` API calls no longer compile |
 | **UI Framework**   | Pure Win32 API — no VCL; all controls created via `CreateWindowExA` and `SendMessageA`   |
 | **Win32 APIs**     | `Windows.pas`, `Messages.pas`, `SetLayeredWindowAttributes`, `GlobalAlloc`/`GlobalLock`  |
 | **Assembly**       | Inline x86 `asm` blocks in `MyUtils.pas` for `IntToStr` and `StrToInt`                   |
@@ -64,10 +64,10 @@ foot-coding/
 
 ## Build Instructions (Historical)
 
-There is no automated build system. Compilation requires a Windows machine with Borland Delphi 7 or a compatible IDE.
+There is no automated build system. Compilation requires a Windows machine with Borland Delphi 7.
 
 1. On a clean checkout, run `brcc32 XPManifest.rc` inside `XPManifest/` to produce `XPManifest.res`.
-2. Open `FC.dpr` in **Borland Delphi 7** (or Embarcadero RAD Studio).
+2. Open `FC.dpr` in **Borland Delphi 7**.
 3. Compile and run: **F9** (build and run) or **Ctrl+F9** (compile only).
 
 `FC.dpr` links two resource files. `{$R 'ConIcon\ConIcon.res' 'ConIcon\ConIcon.rc'}` names its script, so the IDE compiles `ConIcon.res` on build; `{$R XPManifest\XPManifest.res}` names none, so the IDE only links it and step 1 must have produced it.
@@ -125,7 +125,7 @@ This project has no automated tests or linters. No testing infrastructure exists
 Since this project is discontinued, the only expected changes are archival corrections or documentation updates:
 
 1. Edit `.pas` source files or documentation directly.
-2. Open `FC.dpr` in Borland Delphi 7 / RAD Studio to verify compilation if source changes are made.
+2. Open `FC.dpr` in Borland Delphi 7 to verify compilation if source changes are made.
 3. Run `Clear.bat` in the root and in `External Uses/` to remove build artifacts before committing.
 4. Commit only source files (`*.dpr`, `*.pas`, `*.rc`, `*.ico`, `*.bat`, `*.Manifest`). Do **not** commit compiled artifacts (`*.exe`, `*.dcu`, `*.opt`, `*.res`, etc.).
 
